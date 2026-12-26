@@ -22,13 +22,16 @@ order value, the monthly trend, the categories that carry the business and the r
 | Largest region | Cairo, 34.6% of revenue |
 
 Revenue grows from EGP 388K in January to EGP 613K in December, and the growth is not only volume:
-the average order value holds while the order count rises, so the trend is real rather than a bigger
-number of small baskets.
+the average order value holds while order count rises, so the trend is real rather than a bigger
+number of small baskets. Home & Kitchen and Electronics together carry 65% of revenue; Grocery is
+the smallest category at 4% but has the most orders per pound, which is the one to look at if the
+question is frequency rather than value.
 
-Home & Kitchen and Electronics together carry 65% of revenue, and they get there in different ways.
-Electronics has the most orders (1,219) at an average of EGP 1,615; Home & Kitchen sells fewer orders
-(1,002) at EGP 2,145 each, which is why it earns the most. Grocery is the smallest category at 4% of
-revenue and also the lowest basket at EGP 498, so it brings traffic rather than revenue.
+## What the dashboard shows
+
+Five KPI tiles across the top, then six panels: revenue by category (donut), orders by channel
+(donut), revenue by month, revenue by region (ranked), average order value by category, and the top
+ten products by revenue.
 
 ## What is in this repository
 
@@ -40,7 +43,6 @@ revenue and also the lowest basket at EGP 498, so it brings traffic rather than 
 | `sales_orders.csv` | The dataset, 4,078 orders |
 | `build_workbook.py` | Builds the Excel version of the same analysis |
 | `sales_analysis.xlsx` | Excel workbook: formulas, monthly/category/region tables, two native charts |
-| `requirements.txt` | The Python packages needed to rebuild everything |
 
 ## The data
 
@@ -55,9 +57,15 @@ sample data generated for this dashboard. No real business or person appears in 
 ## Run it
 
 ```bash
-pip install -r requirements.txt
+pip install pandas matplotlib
 python generate_data.py     # writes sales_orders.csv
 python dashboard.py         # writes dashboard.png
+```
+
+The Excel workbook is rebuilt with:
+
+```bash
+pip install openpyxl
 python build_workbook.py    # writes sales_analysis.xlsx
 ```
 
